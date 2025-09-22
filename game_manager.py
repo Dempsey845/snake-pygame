@@ -1,3 +1,5 @@
+from image_manager import ImageManager
+
 class GameManager:
     def __init__(self, pygame, window):
         self.event_manager = None
@@ -7,6 +9,9 @@ class GameManager:
         self.running = True
         self.window = window
 
+        self.image_manager = ImageManager(self.pygame, self.window)
+        self.image_manager.create_image("player.png", (100, 100), 0)
+
     def set_event_manager(self, event_manager):
         self.event_manager = event_manager
 
@@ -14,9 +19,11 @@ class GameManager:
         while self.running:
             self.event_manager.poll_for_events()
 
+            # draw background
             self.window.screen.fill("purple")
 
-            # RENDER GAME HERE
+            # draw images
+            self.image_manager.draw_images()
 
             # flip() the display to put work on screen
             self.pygame.display.flip()
