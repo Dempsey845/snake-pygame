@@ -63,12 +63,22 @@ class SnakeHead(SnakePart):
         self.image.rotate(self.move_direction)
 
     def move_head(self):
-        """Move the head according to the current move direction."""
+        """Move the head according to the current move direction and check screen boundaries."""
         head_x, head_y = self.rect_transform.position
         dx, dy = self.move_direction
         new_head_pos = (head_x + dx * self.speed, head_y + dy * self.speed)
         self.rect_transform.set_position(new_head_pos)
         self.positions.insert(0, new_head_pos)  # add to history
+
+        # Screen boundary collision check
+        w, h = self.rect_transform.get_size()
+        if (
+                new_head_pos[0] < 0
+                or new_head_pos[1] < 0
+                or new_head_pos[0] + w > self.window.WIDTH
+                or new_head_pos[1] + h > self.window.HEIGHT
+        ):
+            self.on_game_over()
 
     def update_body_parts(self):
         """Update each body part smoothly along the positions path."""
