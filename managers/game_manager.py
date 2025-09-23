@@ -6,7 +6,7 @@ from graphics.game_over_menu import GameOverMenu
 
 
 class GameManager:
-    def __init__(self, pygame, window):
+    def __init__(self, pygame, window, resource_path):
         self.event_manager = None
         self.FPS_CAP = 60
         self.pygame = pygame
@@ -15,9 +15,11 @@ class GameManager:
         self.game_over = False
         self.window = window
 
+        self.resource_path = resource_path
+
         self.image_manager = ImageManager(self.pygame, self.window)
 
-        self.snake = Snake(self.pygame, self.window, self.handle_game_over)
+        self.snake = Snake(self.pygame, self.window, self.handle_game_over, resource_path)
 
         self.background_grid = BackgroundGrid(self.pygame, window.WIDTH, window.HEIGHT)
 
@@ -40,7 +42,7 @@ class GameManager:
         self.apple.rect_transform.set_position(random_apple_position)
 
     def handle_apple_collision(self):
-        self.snake.snake_head.add_body_part(self.pygame, self.window, "./images/snake_body.png")
+        self.snake.snake_head.add_body_part(self.pygame, self.window, self.resource_path("images/snake_body.png"))
         self.randomize_apple_position()
 
     def set_event_manager(self, event_manager):

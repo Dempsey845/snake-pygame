@@ -4,7 +4,7 @@ import math
 
 
 class SnakeHead(SnakePart):
-    def __init__(self, pygame, window, image_source, speed, on_game_over):
+    def __init__(self, pygame, window, image_source, speed, on_game_over, resource_path):
         super().__init__(pygame, window, image_source)
 
         self.pygame = pygame
@@ -13,7 +13,7 @@ class SnakeHead(SnakePart):
 
         # Initialize body parts
         self.body_parts = [
-            SnakeBodyPart(pygame, window, "./images/snake_body.png", self, on_game_over, False),
+            SnakeBodyPart(pygame, window, resource_path("images/snake_body.png"), self, on_game_over, False),
         ]
 
         self.move_direction = (0, 0)
