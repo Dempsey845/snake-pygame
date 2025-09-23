@@ -2,14 +2,17 @@ from objects.snake_head import SnakeHead
 
 
 class Snake:
-    def __init__(self, pygame, window):
+    def __init__(self, pygame, window, on_game_over):
         super().__init__()
         self.pygame = pygame
+        self.window = window
+        self.on_game_over = on_game_over
 
         self.speed = 2
         self.move_direction = (0, 0)
 
-        self.snake_head = SnakeHead(pygame, window, "snake_head.png", self.speed)
+        self.snake_head = SnakeHead(pygame, window, "snake_head.png", self.speed, on_game_over)
+        self.initial_position = self.snake_head.rect_transform.rect.topleft  # store initial position
 
     def handle_input(self):
         keys = self.pygame.key.get_pressed()
@@ -28,3 +31,8 @@ class Snake:
     def update(self):
         self.handle_input()
         self.snake_head.update()
+
+    def reset(self):
+        """Reset snake to initial state."""
+        self.move_direction = (0, 0)
+        self.snake_head = SnakeHead(self.pygame, self.window, "snake_head.png", self.speed, self.on_game_over)

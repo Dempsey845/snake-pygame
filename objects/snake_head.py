@@ -4,15 +4,16 @@ import math
 
 
 class SnakeHead(SnakePart):
-    def __init__(self, pygame, window, image_source, speed):
+    def __init__(self, pygame, window, image_source, speed, on_game_over):
         super().__init__(pygame, window, image_source)
 
         self.pygame = pygame
         self.window = window
+        self.on_game_over = on_game_over
 
         # Initialize body parts
         self.body_parts = [
-            SnakeBodyPart(pygame, window, "snake_body.png", self, False),
+            SnakeBodyPart(pygame, window, "snake_body.png", self, on_game_over, False),
         ]
 
         self.move_direction = (0, 0)
@@ -38,7 +39,7 @@ class SnakeHead(SnakePart):
     def add_body_part(self, pygame, window, image_source):
         """Add a new body part, initialised at last part's position."""
         last_pos = self.body_parts[-1].rect_transform.position if self.body_parts else self.rect_transform.position
-        new_part = SnakeBodyPart(pygame, window, image_source, self)
+        new_part = SnakeBodyPart(pygame, window, image_source, self, self.on_game_over)
         new_part.rect_transform.set_position(last_pos)
         self.body_parts.append(new_part)
         self.calculate_segments()
@@ -46,7 +47,8 @@ class SnakeHead(SnakePart):
     def update_move_direction(self, move_direction):
         self.move_direction = move_direction
 
-    def get_center(self, rect_transform):
+    @staticmethod
+    def get_center(rect_transform):
         """Return the center coordinates of a rect_transform."""
         x, y = rect_transform.position
         w, h = rect_transform.get_size()
