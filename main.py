@@ -1,7 +1,7 @@
 import pygame
 from window import Window
-from game_manager import GameManager
-from event_manager import EventManager
+from managers.game_manager import GameManager
+from managers.event_manager import EventManager
 
 window = Window(pygame)
 game_manager = GameManager(pygame, window)

@@ -1,9 +1,5 @@
 import bisect
-from image import Image
-import itertools
-
-import bisect
-from image import Image
+from components.image import Image
 import itertools  # for unique IDs
 
 class ImageManager:

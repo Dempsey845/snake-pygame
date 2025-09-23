@@ -1,6 +1,8 @@
-from apple import Apple
-from image_manager import ImageManager
+from objects.apple import Apple
+from managers.image_manager import ImageManager
 from background_grid import BackgroundGrid
+from objects.snake import Snake
+
 
 class GameManager:
     def __init__(self, pygame, window):
@@ -12,11 +14,14 @@ class GameManager:
         self.window = window
 
         self.image_manager = ImageManager(self.pygame, self.window)
-        #self.image_manager.create_image("player.png", (100, 100), 0)
+
+        self.snake = Snake(self.pygame, self.window)
 
         self.background_grid = BackgroundGrid(self.pygame, window.WIDTH, window.HEIGHT)
+
         self.apple = Apple(self.pygame)
         self.random_apple_position = self.background_grid.get_random_cell_center_position()
+        self.apple.transform.set_position(self.random_apple_position)
 
     def set_event_manager(self, event_manager):
         self.event_manager = event_manager
@@ -34,8 +39,9 @@ class GameManager:
             # draw images
             self.image_manager.draw_images()
 
-            # draw apple
-            self.apple.draw(self.random_apple_position)
+            self.apple.update()
+
+            self.snake.update()
 
             # flip() the display to put work on screen
             self.pygame.display.flip()
