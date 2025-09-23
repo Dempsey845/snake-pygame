@@ -13,7 +13,7 @@ class SnakeHead(SnakePart):
 
         # Initialize body parts
         self.body_parts = [
-            SnakeBodyPart(pygame, window, "snake_body.png", self, on_game_over, False),
+            SnakeBodyPart(pygame, window, "./images/snake_body.png", self, on_game_over, False),
         ]
 
         self.move_direction = (0, 0)

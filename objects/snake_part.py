@@ -1,7 +1,7 @@
 from components.image import Image
 from components.rect_collider import RectCollider
 from components.rect_transform import RectTransform
-from object import Object
+from objects.object import Object
 
 
 class SnakePart(Object):

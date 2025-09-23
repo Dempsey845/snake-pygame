@@ -11,7 +11,7 @@ class Snake:
         self.speed = 2
         self.move_direction = (0, 0)
 
-        self.snake_head = SnakeHead(pygame, window, "snake_head.png", self.speed, on_game_over)
+        self.snake_head = SnakeHead(pygame, window, "./images/snake_head.png", self.speed, on_game_over)
         self.initial_position = self.snake_head.rect_transform.rect.topleft  # store initial position
 
     def handle_input(self):
@@ -35,4 +35,4 @@ class Snake:
     def reset(self):
         """Reset snake to initial state."""
         self.move_direction = (0, 0)
-        self.snake_head = SnakeHead(self.pygame, self.window, "snake_head.png", self.speed, self.on_game_over)
+        self.snake_head = SnakeHead(self.pygame, self.window, "./images/snake_head.png", self.speed, self.on_game_over)

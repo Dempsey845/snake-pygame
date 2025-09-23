@@ -1,8 +1,8 @@
 from objects.apple import Apple
 from managers.image_manager import ImageManager
-from background_grid import BackgroundGrid
+from graphics.background_grid import BackgroundGrid
 from objects.snake import Snake
-from game_over_menu import GameOverMenu
+from graphics.game_over_menu import GameOverMenu
 
 
 class GameManager:
@@ -40,7 +40,7 @@ class GameManager:
         self.apple.rect_transform.set_position(random_apple_position)
 
     def handle_apple_collision(self):
-        self.snake.snake_head.add_body_part(self.pygame, self.window, "snake_body.png")
+        self.snake.snake_head.add_body_part(self.pygame, self.window, "./images/snake_body.png")
         self.randomize_apple_position()
 
     def set_event_manager(self, event_manager):
