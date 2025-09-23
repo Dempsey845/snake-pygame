@@ -9,6 +9,7 @@ class SnakePart(Object):
         super().__init__()
 
         self.pygame = pygame
+        self.window = window
         self.rect_transform = self.add_component("rect_transform", RectTransform())
         self.image = self.add_component("image", Image(self.get_component("rect_transform"), pygame, window, image_source, 0))
         self.rect_collider = self.add_component("rect_collider", RectCollider(self.rect_transform))
@@ -18,7 +19,7 @@ class SnakePart(Object):
 
     def draw(self):
         self.image.draw()
-        self.rect_collider.debug_draw_collider_bounds(self.pygame)
+        #self.rect_collider.debug_draw_collider_bounds(self.pygame)
 
     def update(self):
         super().update()

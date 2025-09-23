@@ -22,6 +22,7 @@ class GameManager:
         self.apple = Apple(self.pygame)
         self.randomize_apple_position()
 
+
     def randomize_apple_position(self):
         random_apple_position = self.background_grid.get_random_cell_position()
         self.apple.rect_transform.set_position(random_apple_position)

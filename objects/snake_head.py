@@ -7,6 +7,9 @@ class SnakeHead(SnakePart):
     def __init__(self, pygame, window, image_source, speed):
         super().__init__(pygame, window, image_source)
 
+        self.pygame = pygame
+        self.window = window
+
         # Initialize body parts
         self.body_parts = [
             SnakeBodyPart(pygame, window, "snake_body.png", self, False),
@@ -23,9 +26,9 @@ class SnakeHead(SnakePart):
         self.segment_distances = []
         self.calculate_segments()
 
-
+    # ---------------- Utility Methods ----------------
     def calculate_segments(self):
-        # Each segment keeps track of its target distance along the positions path
+        """Calculate distance along the path for each body part."""
         segment_width = self.rect_transform.get_size()[0]
         self.segment_distances = [
             (i + 1) * (segment_width + self.gap)
@@ -33,32 +36,42 @@ class SnakeHead(SnakePart):
         ]
 
     def add_body_part(self, pygame, window, image_source):
-        self.body_parts.append(
-            SnakeBodyPart(pygame, window, image_source, self)
-        )
+        """Add a new body part, initialised at last part's position."""
+        last_pos = self.body_parts[-1].rect_transform.position if self.body_parts else self.rect_transform.position
+        new_part = SnakeBodyPart(pygame, window, image_source, self)
+        new_part.rect_transform.set_position(last_pos)
+        self.body_parts.append(new_part)
         self.calculate_segments()
 
     def update_move_direction(self, move_direction):
         self.move_direction = move_direction
 
+    def get_center(self, rect_transform):
+        """Return the center coordinates of a rect_transform."""
+        x, y = rect_transform.position
+        w, h = rect_transform.get_size()
+        return x + w / 2, y + h / 2
+
+    # ---------------- Update Methods ----------------
     def update(self):
+        self.draw_lines()
         super().update()
-        # --- Move head ---
+        self.move_head()
+        self.update_body_parts()
+        self.image.rotate(self.move_direction)
+
+    def move_head(self):
+        """Move the head according to the current move direction."""
         head_x, head_y = self.rect_transform.position
         dx, dy = self.move_direction
-        new_head_pos = (
-            head_x + dx * self.speed,
-            head_y + dy * self.speed
-        )
+        new_head_pos = (head_x + dx * self.speed, head_y + dy * self.speed)
         self.rect_transform.set_position(new_head_pos)
+        self.positions.insert(0, new_head_pos)  # add to history
 
-        # Add new head position to history
-        self.positions.insert(0, new_head_pos)
-
-        # --- Update body parts smoothly using interpolation ---
+    def update_body_parts(self):
+        """Update each body part smoothly along the positions path."""
         for i, body_part in enumerate(self.body_parts):
             distance_needed = self.segment_distances[i]
-
             accumulated = 0
             last_pos = self.positions[0]
 
@@ -69,12 +82,8 @@ class SnakeHead(SnakePart):
                 step = math.hypot(dx, dy)
 
                 if accumulated + step >= distance_needed:
-                    # interpolate between last_pos and pos
                     remain = distance_needed - accumulated
-                    if step != 0:
-                        t = remain / step
-                    else:
-                        t = 0
+                    t = remain / step if step != 0 else 0
                     interp_x = last_pos[0] + dx * min(t, 1)
                     interp_y = last_pos[1] + dy * min(t, 1)
                     body_part.rect_transform.set_position((interp_x, interp_y))
@@ -83,10 +92,23 @@ class SnakeHead(SnakePart):
                 accumulated += step
                 last_pos = pos
             else:
-                # If the distance_needed exceeds history, just use the last recorded position
+                # If distance_needed exceeds history, use last recorded position
                 body_part.rect_transform.set_position(self.positions[-1])
 
             body_part.update()
-            self.image.rotate(self.move_direction)
 
+    # ---------------- Render Methods ----------------
+    def draw_lines(self):
+        """Draw lines connecting the centers of the head and body parts."""
+        points = [self.get_center(self.rect_transform)] + [
+            self.get_center(bp.rect_transform) for bp in self.body_parts
+        ]
 
+        for i in range(len(points) - 1):
+            self.pygame.draw.line(
+                self.pygame.display.get_surface(),
+                (126, 217, 87),
+                points[i],
+                points[i + 1],
+                8
+            )

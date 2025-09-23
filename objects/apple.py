@@ -19,7 +19,7 @@ class Apple(Object):
             center,
             self.RADIUS
         )
-        self.rect_collider.debug_draw_collider_bounds(self.pygame)
+        #self.rect_collider.debug_draw_collider_bounds(self.pygame)
 
     def update(self):
         super().update()
