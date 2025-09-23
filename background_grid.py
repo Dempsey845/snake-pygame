@@ -9,8 +9,8 @@ class BackgroundGrid:
         self.GRID_COLUMN_SIZE = int(screen_width / self.CELL_SIZE)
         self.GRID_ROW_SIZE = int(screen_height / self.CELL_SIZE)
 
-        self.COLOR_A = (43, 194, 43)
-        self.COLOR_B = (34, 212, 34)
+        self.COLOR_A = (122, 98, 0)
+        self.COLOR_B = (99, 80, 3)
 
     def draw_cell(self, color, rect):
         self.pygame.draw.rect(self.pygame.display.get_surface(), color, self.pygame.Rect(rect))

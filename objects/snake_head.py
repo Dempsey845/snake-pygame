@@ -9,12 +9,12 @@ class SnakeHead(SnakePart):
 
         # Initialize body parts
         self.body_parts = [
-            SnakeBodyPart(pygame, window, image_source, self, False),
+            SnakeBodyPart(pygame, window, "snake_body.png", self, False),
         ]
 
         self.move_direction = (0, 0)
         self.speed = speed
-        self.gap = 10
+        self.gap = 15
 
         # Position history for smooth body following
         head_pos = self.rect_transform.position
@@ -87,5 +87,6 @@ class SnakeHead(SnakePart):
                 body_part.rect_transform.set_position(self.positions[-1])
 
             body_part.update()
+            self.image.rotate(self.move_direction)
 
 

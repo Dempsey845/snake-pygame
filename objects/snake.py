@@ -9,7 +9,7 @@ class Snake:
         self.speed = 2
         self.move_direction = (0, 0)
 
-        self.snake_head = SnakeHead(pygame, window, "player.png", self.speed)
+        self.snake_head = SnakeHead(pygame, window, "snake_head.png", self.speed)
 
     def handle_input(self):
         keys = self.pygame.key.get_pressed()

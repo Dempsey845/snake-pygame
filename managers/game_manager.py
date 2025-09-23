@@ -27,7 +27,7 @@ class GameManager:
         self.apple.rect_transform.set_position(random_apple_position)
 
     def handle_apple_collision(self):
-        self.snake.snake_head.add_body_part(self.pygame, self.window, "player.png")
+        self.snake.snake_head.add_body_part(self.pygame, self.window, "snake_body.png")
         self.randomize_apple_position()
 
     def set_event_manager(self, event_manager):
