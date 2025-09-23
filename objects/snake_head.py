@@ -9,19 +9,22 @@ class SnakeHead(SnakePart):
 
         # Initialize body parts
         self.body_parts = [
-            SnakeBodyPart(pygame, window, image_source),
-            SnakeBodyPart(pygame, window, image_source),
-            SnakeBodyPart(pygame, window, image_source)
+            SnakeBodyPart(pygame, window, image_source, self, False),
         ]
 
         self.move_direction = (0, 0)
         self.speed = speed
-        self.gap = 2
+        self.gap = 10
 
         # Position history for smooth body following
         head_pos = self.rect_transform.position
         self.positions = [head_pos]
 
+        self.segment_distances = []
+        self.calculate_segments()
+
+
+    def calculate_segments(self):
         # Each segment keeps track of its target distance along the positions path
         segment_width = self.rect_transform.get_size()[0]
         self.segment_distances = [
@@ -29,10 +32,17 @@ class SnakeHead(SnakePart):
             for i in range(len(self.body_parts))
         ]
 
+    def add_body_part(self, pygame, window, image_source):
+        self.body_parts.append(
+            SnakeBodyPart(pygame, window, image_source, self)
+        )
+        self.calculate_segments()
+
     def update_move_direction(self, move_direction):
         self.move_direction = move_direction
 
     def update(self):
+        super().update()
         # --- Move head ---
         head_x, head_y = self.rect_transform.position
         dx, dy = self.move_direction

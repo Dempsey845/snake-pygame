@@ -20,8 +20,15 @@ class GameManager:
         self.background_grid = BackgroundGrid(self.pygame, window.WIDTH, window.HEIGHT)
 
         self.apple = Apple(self.pygame)
-        self.random_apple_position = self.background_grid.get_random_cell_center_position()
-        self.apple.transform.set_position(self.random_apple_position)
+        self.randomize_apple_position()
+
+    def randomize_apple_position(self):
+        random_apple_position = self.background_grid.get_random_cell_position()
+        self.apple.rect_transform.set_position(random_apple_position)
+
+    def handle_apple_collision(self):
+        self.snake.snake_head.add_body_part(self.pygame, self.window, "player.png")
+        self.randomize_apple_position()
 
     def set_event_manager(self, event_manager):
         self.event_manager = event_manager
@@ -40,6 +47,7 @@ class GameManager:
             self.image_manager.draw_images()
 
             self.apple.update()
+            self.apple.handle_collision(self.snake.snake_head.rect_collider, self.handle_apple_collision)
 
             self.snake.update()
 
