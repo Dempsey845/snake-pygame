@@ -1,3 +1,5 @@
+"""obsolete"""
+
 import bisect
 from components.image import Image
 import itertools  # for unique IDs

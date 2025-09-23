@@ -1,20 +1,15 @@
-from components.image import Image
-from components.rect_transform import RectTransform
-from object import Object
+from objects.snake_head import SnakeHead
 
 
-class Snake(Object):
+class Snake:
     def __init__(self, pygame, window):
         super().__init__()
         self.pygame = pygame
-        self.rect_transform = self.add_component("rect_transform", RectTransform())
-        self.image = self.add_component("image", Image(self.get_component("rect_transform"), pygame, window, "player.png", 0))
 
-        w, h = self.image.image.get_size()
-        self.image.set_size((w // 10, h // 10))
-
-        self.speed = 5
+        self.speed = 2
         self.move_direction = (0, 0)
+
+        self.snake_head = SnakeHead(pygame, window, "player.png", self.speed)
 
     def handle_input(self):
         keys = self.pygame.key.get_pressed()
@@ -28,12 +23,8 @@ class Snake(Object):
         if keys[self.pygame.K_RIGHT] and self.move_direction != (-1, 0):
             self.move_direction = (1, 0)
 
-    def draw(self):
-        self.image.draw()
+        self.snake_head.update_move_direction(self.move_direction)
 
     def update(self):
-        super().update()
         self.handle_input()
-        x, y = self.move_direction
-        self.rect_transform.translate(x * self.speed, y * self.speed)
-        self.draw()
+        self.snake_head.update()
