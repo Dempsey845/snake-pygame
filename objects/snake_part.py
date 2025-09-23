@@ -19,7 +19,7 @@ class SnakePart(Object):
 
     def draw(self):
         self.image.draw()
-        self.rect_collider.debug_draw_collider_bounds(self.pygame)
+        #self.rect_collider.debug_draw_collider_bounds(self.pygame)
 
     def update(self):
         super().update()

@@ -6,3 +6,4 @@ class Window:
 
         pygame.init()
         self.screen = pygame.display.set_mode((self.WIDTH, self.HEIGHT))
+        pygame.display.set_caption("Dempsey's Snake")
